@@ -49,11 +49,22 @@ test('accepts supported Histoire package versions', () => {
   }
 })
 
+test('explains how to migrate away from legacy patches for newer Histoire betas', () => {
+  for (const name of ['histoire', '@histoire/app', '@histoire/plugin-vue', '@histoire/plugin-nuxt']) {
+    for (const version of ['1.0.0-beta.2', '1.0.0-beta.7', '1.0.0-beta.10']) {
+      assert.throws(
+        () => hooks.readPackage({ name, version }),
+        /uses the new Histoire sandbox.*Remove @rhapsodic\/pnpm-plugin-histoire-patches from configDependencies/,
+      )
+    }
+  }
+})
+
 test('rejects unsupported Histoire package versions', () => {
   for (const name of ['histoire', '@histoire/app', '@histoire/plugin-vue', '@histoire/plugin-nuxt']) {
     assert.throws(
-      () => hooks.readPackage({ name, version: '1.0.0-beta.2' }),
-      new RegExp(`No Rhapsodic Histoire patch supports ${name.replace('/', '\\/')}@1\\.0\\.0-beta\\.2`),
+      () => hooks.readPackage({ name, version: '1.0.0-alpha.2' }),
+      new RegExp(`No Rhapsodic Histoire patch supports ${name.replace('/', '\\/')}@1\\.0\\.0-alpha\\.2`),
     )
   }
 })

@@ -49,6 +49,18 @@ The patch is verified against this artifact-compatible version family:
 
 The list is intentionally explicit. An untested future Histoire version is not patched silently.
 
+## Migrating to Histoire beta.2 or newer
+
+Histoire beta.2 introduced a new preview sandbox. The patches in this package
+target the legacy preview used by beta.1 and earlier. Before upgrading a consumer
+to the new sandbox, remove this package from `configDependencies`, regenerate its
+lockfile, and check its story previews. Projects using Histoire Kit also need a
+version of the kit compatible with the new sandbox.
+
+The new UI shows the variant list for a multi-variant story on its first visit.
+The legacy patch that automatically selected the first variant does not carry
+over to the new sandbox.
+
 ## Adding an upstream version
 
 1. Add the version to the appropriate compatibility group in `compatibility.mjs`.
